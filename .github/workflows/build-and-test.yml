@@ -7,7 +7,10 @@ on:
 jobs:
   build:
     name: Build and Test PR
-    runs-on: windows-latest
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [windows-latest, windows-11-arm]
     steps:
       - name: Checkout Repo
         uses: actions/checkout@v5
@@ -23,6 +26,7 @@ jobs:
         run: dotnet restore
 
       - uses: actions/upload-artifact@v5
+        if: matrix.os == 'windows-latest'
         with:
           name: csproj
           path: Kavita.Common/Kavita.Common.csproj

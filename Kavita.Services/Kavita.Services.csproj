@@ -22,6 +22,8 @@
     <PackageReference Include="Markdig" Version="1.6.0" />
     <PackageReference Include="AutoMapper.Extensions.Microsoft.DependencyInjection" Version="12.0.1" />
     <PackageReference Include="Docnet.Core" Version="2.6.0" />
+    <!-- Docnet.Core 2.6.0 has no win-arm64 pdfium; this provides it (same pdfium 110.0.5445 build Docnet bundles) -->
+    <PackageReference Include="bblanchon.PDFium.Win32" Version="110.0.5445" />
     <PackageReference Include="EasyCaching.InMemory" Version="1.9.2" />
     <PackageReference Include="ExCSS" Version="4.3.2" />
     <PackageReference Include="Flurl" Version="4.0.0" />
